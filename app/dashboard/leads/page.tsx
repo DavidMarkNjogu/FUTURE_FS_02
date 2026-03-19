@@ -7,23 +7,25 @@ export default async function LeadsDirectory() {
   const leads = await getLeads();
 
   return (
-    <div className="p-8 md:p-12 w-full max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row justify-between md:items-end mb-10 gap-4">
+    <div className="p-8 md:p-12 w-full h-full flex flex-col max-w-[1400px] mx-auto overflow-hidden">
+      <div className="flex flex-col md:flex-row justify-between md:items-end mb-8 gap-4 shrink-0">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-2">
-            Lead Directory
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-2">
+            Leads
           </h1>
-          <p className="text-gray-400 text-lg">Manage all active contacts, update statuses, and log notes.</p>
+          <p className="text-slate-400 text-sm font-light">Manage your contacts and track their progress.</p>
         </div>
         <Link 
           href="/dashboard/leads/add" 
-          className="flex items-center gap-2 bg-[#10b981] hover:bg-emerald-400 text-black px-6 py-3 rounded-xl font-bold shadow-[0_0_20px_rgba(16,185,129,0.2)] transition-all hover:-translate-y-0.5"
+          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-2xl font-bold hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] transition-all hover:-translate-y-0.5 shadow-lg border border-indigo-500/50"
         >
-          <Plus size={18} /> Add New Lead
+          <Plus size={18} /> Add Contact
         </Link>
       </div>
 
-      <LeadTable leads={leads} />
+      <div className="flex-1 overflow-hidden mt-4">
+        <LeadTable leads={leads} />
+      </div>
     </div>
   );
 }

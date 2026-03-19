@@ -10,11 +10,6 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // Redirect root to dashboard if logged in
-  if (request.nextUrl.pathname === '/' && adminSession) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
-  }
-  
   return NextResponse.next();
 }
 

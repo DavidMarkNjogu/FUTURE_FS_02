@@ -12,15 +12,14 @@ export default function SettingsDashboard() {
       </div>
 
       <div className="space-y-8">
-        <div className="bg-slate-900 px-8 py-10 rounded-3xl border border-slate-800 shadow-2xl elevation-subtle relative overflow-hidden">
-           <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-600/5 blur-3xl pointer-events-none"></div>
+        <div className="bg-[#020617] px-8 py-10 rounded-none border-[0.5px] border-slate-800 relative">
            <h3 className="font-bold text-xl mb-4 text-slate-100">Meeting Platform Integrations</h3>
            <p className="text-sm text-slate-400 mb-8 leading-relaxed max-w-2xl font-medium">
              Select your preferred video streaming platform for Quick Actions inside the Lead Grid. Note: Google Meet connects directly securely, Zoom requires strict OAuth parameters bound in your root environment variables.
            </p>
            
            <div className="flex flex-col sm:flex-row gap-5">
-             <label className="flex items-center gap-4 px-6 py-5 bg-slate-950 border border-indigo-500/50 rounded-2xl cursor-pointer hover:border-indigo-500 transition-colors flex-1 shadow-inner">
+             <label className="flex items-center gap-4 px-6 py-5 bg-[#020617] border-[0.5px] border-indigo-500/50 rounded-none cursor-pointer hover:border-indigo-500 transition-colors flex-1">
                 <input type="radio" name="platform" defaultChecked className="accent-indigo-500 w-5 h-5" />
                 <span className="font-bold text-lg">Google Meet</span>
              </label>
@@ -31,13 +30,13 @@ export default function SettingsDashboard() {
            </div>
         </div>
 
-        <div className="bg-slate-900 px-8 py-10 rounded-3xl border border-slate-800 shadow-2xl elevation-subtle relative overflow-hidden">
+        <div className="bg-[#020617] px-8 py-10 rounded-none border-[0.5px] border-slate-800 relative overflow-hidden">
            <h3 className="font-bold text-xl mb-4 text-slate-100">Google Places Context</h3>
            <p className="text-sm text-slate-400 mb-8 leading-relaxed max-w-2xl font-medium">
              Bind your Google Places API Key to actively deploy map booking and regional selection modalities inside the LeadDrawer.
            </p>
            <div className="relative">
-             <input type="text" className="w-full bg-slate-950 border border-slate-700 rounded-xl p-4 pl-12 outline-none font-mono text-sm text-slate-500 focus:border-indigo-500 opacity-70 cursor-not-allowed" value="GOOGLE_PLACES_API_KEY=*********" disabled />
+             <input type="text" className="w-full bg-[#020617] border-[0.5px] border-slate-700/60 rounded-none p-4 pl-12 outline-none font-mono text-sm text-slate-500 focus:border-indigo-500 opacity-70 cursor-not-allowed" value="GOOGLE_PLACES_API_KEY=*********" disabled />
              <div className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-slate-700"></div>
            </div>
         </div>

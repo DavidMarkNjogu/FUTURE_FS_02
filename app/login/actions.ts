@@ -62,10 +62,12 @@ export async function signupAction(formData: FormData) {
     });
     return { success: true };
   } catch (error) {
-    return { error: 'Username already established' };
+    return { error: 'That username is already taken.' };
   }
 }
 
 export async function logoutAction() {
-  (await cookies()).delete('admin_session');
+  const cookieStore = await cookies();
+  cookieStore.delete('admin_session');
+  cookieStore.delete('admin_role');
 }

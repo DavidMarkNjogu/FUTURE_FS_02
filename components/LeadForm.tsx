@@ -30,8 +30,8 @@ export default function LeadForm() {
   };
 
   return (
-    <div className="p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-      <div className="absolute -top-10 -right-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="p-8 rounded-none border-[0.5px] border-white/10 bg-[#020617] relative overflow-hidden">
+      <div className="absolute -top-10 -right-10 w-64 h-64 bg-indigo-500/5 pointer-events-none"></div>
       
       {error && (
         <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 text-red-300 rounded-xl text-sm font-medium">
@@ -46,7 +46,7 @@ export default function LeadForm() {
             <input
               name="client_name"
               required
-              className="w-full bg-black/60 border border-white/10 text-white rounded-xl p-3.5 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all font-medium"
+              className="w-full bg-[#020617] border-[0.5px] border-white/10 text-white rounded-none p-3.5 outline-none focus:border-indigo-500 transition-all font-light"
               placeholder="e.g. John Doe"
             />
           </div>
@@ -56,7 +56,7 @@ export default function LeadForm() {
               type="email"
               name="email"
               required
-              className="w-full bg-black/60 border border-white/10 text-white rounded-xl p-3.5 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all font-medium"
+              className="w-full bg-[#020617] border-[0.5px] border-white/10 text-white rounded-none p-3.5 outline-none focus:border-indigo-500 transition-all font-light"
               placeholder="john@example.com"
             />
           </div>
@@ -68,7 +68,7 @@ export default function LeadForm() {
             <select
               value={sourceType}
               onChange={(e) => setSourceType(e.target.value)}
-              className="w-full bg-black/60 border border-white/10 text-white rounded-xl p-3.5 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all cursor-pointer font-medium appearance-none"
+              className="w-full bg-[#020617] border-[0.5px] border-white/10 text-white rounded-none p-3.5 outline-none focus:border-indigo-500 transition-all cursor-pointer font-light appearance-none"
             >
               <option value="Website">Website</option>
               <option value="LinkedIn">LinkedIn</option>
@@ -105,7 +105,7 @@ export default function LeadForm() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-4 w-full md:w-auto md:px-12 py-4 bg-[#10b981] hover:bg-emerald-400 text-black font-bold rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:shadow-[0_0_30px_rgba(16,185,129,0.3)] transition-all duration-300 disabled:opacity-50 self-end"
+          className="mt-4 w-full md:w-auto md:px-12 py-3 bg-indigo-600 hover:bg-indigo-500 text-white border-[0.5px] border-indigo-500 font-bold rounded-none transition-colors duration-300 disabled:opacity-50 self-end text-sm"
         >
           {loading ? 'Registering...' : 'Submit New Lead'}
         </button>

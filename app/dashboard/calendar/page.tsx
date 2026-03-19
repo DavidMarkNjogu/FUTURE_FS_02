@@ -27,7 +27,7 @@ export default async function CalendarFollowups() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {leads.map(lead => (
-            <div key={lead.id} className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-md hover:bg-white/10 transition-colors flex flex-col shadow-xl">
+            <div key={lead.id} className="bg-[#020617] border-[0.5px] border-slate-700/60 rounded-none p-8 transition-colors flex flex-col">
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <h3 className="font-bold text-white text-2xl mb-1">{lead.client_name}</h3>
@@ -43,7 +43,7 @@ export default async function CalendarFollowups() {
               </p>
               <a 
                 href={`mailto:${lead.email}?subject=Checking in on your project`}
-                className="w-full py-4 bg-[#10b981] hover:bg-emerald-400 text-black rounded-xl font-bold transition-all text-center flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 border-[0.5px] border-indigo-500 text-white rounded-none text-xs font-bold transition-all text-center flex items-center justify-center gap-2"
               >
                 <Mail size={18} /> Default Email Flow
               </a>

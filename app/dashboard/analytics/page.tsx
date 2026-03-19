@@ -52,14 +52,14 @@ export default async function AnalyticsDashboard() {
                 </div>
                 <div className="w-full bg-slate-950 rounded-full h-3 border border-slate-800">
                   <div 
-                    className={`h-3 rounded-full shadow-[0_0_10px_rgba(79,70,229,0.3)] transition-all ${seg.segment === 'Hot' ? 'bg-indigo-500' : seg.segment === 'Warm' ? 'bg-amber-500' : 'bg-slate-700'}`}
+                    className={`h-3 rounded-none transition-all ${seg.segment === 'Hot' ? 'bg-indigo-500' : seg.segment === 'Warm' ? 'bg-amber-500' : 'bg-slate-700'}`}
                     style={{ width: `${Math.max(5, Math.min(100, seg.count * 10))}%` }}
                   ></div>
                 </div>
               </div>
             ))}
             {segments.length === 0 && (
-              <div className="text-center p-8 border border-slate-800 rounded-xl border-dashed">
+              <div className="text-center p-8 border-[0.5px] border-slate-800/60 rounded-none bg-[#020617]">
                 <Target size={24} className="mx-auto text-slate-600 mb-2" />
                 <p className="text-slate-500 font-medium text-sm">No data scored yet in pipeline.</p>
               </div>
@@ -74,7 +74,7 @@ export default async function AnalyticsDashboard() {
           </h3>
           <div className="flex flex-col gap-4 h-[300px] overflow-y-auto pr-2 custom-scrollbar">
              {activities.length === 0 ? (
-                <div className="text-center p-8 border border-slate-800 rounded-xl border-dashed flex-1 flex flex-col items-center justify-center">
+                <div className="text-center p-8 border-[0.5px] border-slate-800/60 rounded-none flex-1 flex flex-col items-center justify-center bg-[#020617]">
                   <Activity size={24} className="mx-auto text-slate-600 mb-2" />
                   <p className="text-slate-500 font-medium text-sm">No recent activity detected.</p>
                 </div>
