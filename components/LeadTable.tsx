@@ -1,105 +1,97 @@
 "use client";
 
 import { useState } from 'react';
-import { updateLeadStatus, updateLeadNotes, deleteLead, type Lead } from '@/app/actions';
+import { updateLeadStatus, deleteLead, type Lead } from '@/app/actions';
+import { Mail, Video, Trash2, ChevronDown, Activity, Phone } from 'lucide-react';
+import LeadDrawer from './LeadDrawer';
+import { useRouter } from 'next/navigation';
 
 export default function LeadTable({ leads }: { leads: Lead[] }) {
-  const [editingNotesId, setEditingNotesId] = useState<number | null>(null);
-  const [notesTemp, setNotesTemp] = useState<string>('');
+  const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
+  const router = useRouter();
 
   const handleStatusChange = async (id: number, status: string) => {
     await updateLeadStatus(id, status);
+    router.refresh();
   };
 
-  const handleNotesBlur = async (id: number) => {
-    if (editingNotesId !== null) {
-      await updateLeadNotes(id, notesTemp);
-      setEditingNotesId(null);
-    }
-  };
-
-  const handleDelete = async (id: number) => {
-    if (confirm('Are you sure you want to delete this lead?')) {
-      await deleteLead(id);
-    }
-  };
-
-  if (leads.length === 0) {
+  const StatusBadge = ({ status }: { status: string }) => {
+    const isHot = status === 'converted' || status === 'contacted';
     return (
-      <div className="p-8 text-center bg-white/5 border border-white/10 rounded-xl backdrop-blur-md">
-        <p className="text-gray-400">No leads found. Add one to get started!</p>
-      </div>
+      <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest border ${isHot ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' : 'bg-slate-800/50 text-slate-400 border-slate-700/50'}`}>
+        {status}
+      </span>
     );
-  }
+  };
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-white/10 bg-white/5 backdrop-blur-md">
-      <table className="w-full text-left border-collapse">
-        <thead>
-          <tr className="border-b border-white/10 bg-white/5">
-            <th className="p-4 font-semibold text-gray-300">Client Name</th>
-            <th className="p-4 font-semibold text-gray-300">Email</th>
-            <th className="p-4 font-semibold text-gray-300">Source</th>
-            <th className="p-4 font-semibold text-gray-300">Status</th>
-            <th className="p-4 font-semibold text-gray-300 w-1/3">Notes</th>
-            <th className="p-4 font-semibold text-gray-300">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {leads.map((lead) => (
-            <tr key={lead.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
-              <td className="p-4">{lead.client_name}</td>
-              <td className="p-4 text-gray-400">{lead.email}</td>
-              <td className="p-4">
-                <span className="px-2 py-1 text-xs rounded-md bg-white/10 text-gray-300">
-                  {lead.source || 'N/A'}
-                </span>
-              </td>
-              <td className="p-4">
-                <select
-                  value={lead.status}
-                  onChange={(e) => handleStatusChange(lead.id, e.target.value)}
-                  className="bg-black border border-white/20 text-white rounded p-1 outline-none focus:border-emerald-500"
-                >
-                  <option value="new">New</option>
-                  <option value="contacted">Contacted</option>
-                  <option value="converted">Converted</option>
-                </select>
-              </td>
-              <td className="p-4">
-                {editingNotesId === lead.id ? (
-                  <textarea
-                    autoFocus
-                    className="w-full bg-black/50 border border-emerald-500 text-white rounded p-2 outline-none min-h-[60px]"
-                    value={notesTemp}
-                    onChange={(e) => setNotesTemp(e.target.value)}
-                    onBlur={() => handleNotesBlur(lead.id)}
-                    rows={2}
-                  />
-                ) : (
-                  <div
-                    onClick={() => {
-                      setEditingNotesId(lead.id);
-                      setNotesTemp(lead.notes || '');
-                    }}
-                    className="cursor-text min-h-[40px] text-gray-400 hover:text-gray-200"
-                  >
-                    {lead.notes || 'Click to add notes...'}
-                  </div>
-                )}
-              </td>
-              <td className="p-4">
-                <button
-                  onClick={() => handleDelete(lead.id)}
-                  className="text-red-400 hover:text-red-300 text-sm font-medium transition-colors"
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <div className="bg-[#020617] border border-slate-800/60 rounded-xl shadow-sm w-full overflow-hidden mt-6">
+        <div className="overflow-x-auto custom-scrollbar">
+          <table className="w-full text-left border-collapse whitespace-nowrap">
+            <thead>
+              <tr className="bg-[#020617] border-b border-slate-800/60 text-[11px] font-bold text-slate-500 uppercase tracking-widest font-sans">
+                <th className="p-4 w-12 text-center pl-6"><input type="checkbox" className="w-4 h-4 rounded border-slate-600 bg-slate-950 accent-indigo-500 cursor-pointer" /></th>
+                <th className="p-4 font-bold w-1/4">Client Identity</th>
+                <th className="p-4 font-bold">Contact Node</th>
+                <th className="p-4 font-bold">Pipeline Status</th>
+                <th className="p-4 font-bold">Registration Source</th>
+                <th className="p-4 font-bold text-right pr-6">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/50 bg-slate-950">
+              {leads.map((lead) => (
+                <tr key={lead.id} className="hover:bg-indigo-900/10 transition-colors group cursor-pointer" onClick={() => setSelectedLead(lead)}>
+                  <td className="p-4 text-center pl-6" onClick={(e) => e.stopPropagation()}><input type="checkbox" className="w-4 h-4 rounded border-slate-600 bg-slate-900 accent-indigo-500 cursor-pointer" /></td>
+                  <td className="p-4 font-semibold text-slate-200 text-sm font-sans tracking-wide">
+                    {lead.client_name}
+                  </td>
+                  <td className="p-4 text-slate-400 font-mono text-xs">{lead.email}</td>
+                  <td className="p-4" onClick={(e) => e.stopPropagation()}>
+                    <div className="relative w-fit">
+                      <select
+                        value={lead.status}
+                        onChange={(e) => handleStatusChange(lead.id, e.target.value)}
+                        className="appearance-none bg-slate-900 border border-slate-700 text-indigo-300 rounded-lg pl-3 pr-8 py-1.5 outline-none focus:border-indigo-500 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                      >
+                        <option value="new">New Lead</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="converted">Converted</option>
+                      </select>
+                      <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                    </div>
+                  </td>
+                  <td className="p-4">
+                    <StatusBadge status={lead.source || 'Direct'} />
+                  </td>
+                  <td className="p-4 text-right pr-6" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex items-center justify-end gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                      <a href={`mailto:${lead.email}`} className="p-1.5 rounded-lg border border-slate-700 hover:border-slate-500 bg-slate-900 text-slate-400 hover:text-slate-200 transition-all flex items-center justify-center">
+                        <Mail size={16} />
+                      </a>
+                      <a href={`tel:000`} className="p-1.5 rounded-lg border border-slate-700 hover:border-slate-500 bg-slate-900 text-slate-400 hover:text-slate-200 transition-all flex items-center justify-center">
+                        <Phone size={16} />
+                      </a>
+                      <button onClick={() => setSelectedLead(lead)} className="px-3 py-1.5 rounded-lg border border-indigo-500/30 hover:border-indigo-500/60 bg-indigo-500/10 text-indigo-400 transition-all text-[11px] flex items-center gap-1.5 font-bold tracking-wide font-sans ml-1">
+                        <Activity size={14} /> Sync
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {leads.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="p-8 text-center text-slate-500 text-xs font-mono tracking-widest uppercase">
+                    System empty. No matrices identified.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <LeadDrawer lead={selectedLead} onClose={() => setSelectedLead(null)} onRefresh={() => router.refresh()} />
+    </>
   );
 }
